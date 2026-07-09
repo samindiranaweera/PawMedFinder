@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feedback | Paw Med Finder</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<!-- Main CSS -->
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.hero{
+    background:linear-gradient(rgba(11,117,201,.88),rgba(11,117,201,.88)),
+    url("images/feedback-banner.jpg") center/cover no-repeat;
+    color:#fff;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:760px;
+    margin:auto;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:60px auto;
+}
+
+.feedback-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+}
+
+.feedback-form,
+.review-section{
+    background:#fff;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.feedback-form h2,
+.review-section h2{
+    color:#0B75C9;
+    margin-bottom:25px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #d8d8d8;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+.input-group textarea{
+    resize:vertical;
+    min-height:140px;
+}
+
+.stars{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.star{
+    font-size:34px;
+    color:#ccc;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.star.selected,
+.star:hover{
+    color:#FFC107;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#0B75C9;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    background:#095EA1;
+}
+
+.review-list{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.review{
+    background:#F8FBFF;
+    border-left:5px solid #0B75C9;
+    border-radius:12px;
+    padding:20px;
+}
+
+.review h4{
+    color:#0B75C9;
+    margin-bottom:8px;
+}
+
+.review small{
+    color:#777;
+}
+
+.review p{
+    margin-top:12px;
+    line-height:1.7;
+}
+
+.review img{
+    margin-top:15px;
+    max-width:100%;
+    border-radius:10px;
+}
+
+@media(max-width:900px){
+
+.feedback-layout{
+    grid-template-columns:1fr;
+}
+
+.hero h1{
+    font-size:34px;
+}
+
+.hero p{
+    font-size:16px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+<div class="navbar">
+
+<a href="index.html" class="logo">
+<i class="fa-solid fa-paw"></i>
+Paw Med Finder
+</a>
+
+<nav>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="find-vet.html">Find Vet</a></li>
+
+<li><a href="education.html">Learn</a></li>
+
+<li><a href="emergency.html">Emergency</a></li>
+
+<li><a href="feedback.html" class="active">Feedback</a></li>
+
+<li><a href="about.html">About</a></li>
+
+</ul>
+
+</nav>
+
+<a href="profile.html" class="profile">
+<i class="fa-solid fa-circle-user"></i>
+</a>
+
+</div>
+
+</header>
+
+<!-- Hero -->
+
+<section class="hero">
+
+<h1>Share Your Experience</h1>
+
+<p>
+Help improve Paw Med Finder by sharing your experience, rating the website and leaving valuable feedback for our community of pet owners.
+</p>
+
+</section>
+
+<!-- Feedback Section -->
+
+<section class="container">
+
+<div class="feedback-layout">
+
+<!-- Form -->
+
+<div class="feedback-form">
+
+<h2>Website Feedback</h2>
+
+<form id="reviewForm">
+
+<div class="input-group">
+
+<label for="clinicName">Subject</label>
+
+<input
+type="text"
+id="clinicName"
+placeholder="Website Feedback"
+value="Paw Med Finder"
+readonly>
+
+</div>
+
+<div class="input-group">
+
+<label for="reviewName">Your Name</label>
+
+<input
+type="text"
+id="reviewName"
+placeholder="Enter your name"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Rate Your Experience</label>
+
+<div class="stars">
+
+<span class="star" data-value="1">&#9733;</span>
+
+<span class="star" data-value="2">&#9733;</span>
+
+<span class="star" data-value="3">&#9733;</span>
+
+<span class="star" data-value="4">&#9733;</span>
+
+<span class="star" data-value="5">&#9733;</span>
+
+</div>
+
+<div id="rating"></div>
+
+</div>
+
+<div class="input-group">
+
+<label for="reviewText">Comments</label>
+
+<textarea
+id="reviewText"
+placeholder="Share your feedback..."
+required></textarea>
+
+</div>
+
+<div class="input-group">
+
+<label for="reviewImage">Optional Image</label>
+
+<input
+type="file"
+id="reviewImage"
+accept="image/*">
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-paper-plane"></i>
+
+Submit Feedback
+
+</button>
+
+</form>
+
+</div>
+
+<!-- Reviews -->
+
+<div class="review-section">
+
+<h2>Community Reviews</h2>
+
+<div id="reviewList" class="review-list">
+
+<div class="review">
+
+<h4>Sarah Perera</h4>
+
+<div style="color:#FFC107;">
+★★★★★
+</div>
+
+<small>05 July 2026</small>
+
+<p>
+Very useful website. Finding nearby veterinary clinics has become much easier and faster.
+</p>
+
+</div>
+
+<div class="review">
+
+<h4>Kasun Fernando</h4>
+
+<div style="color:#FFC107;">
+★★★★☆
+</div>
+
+<small>02 July 2026</small>
+
+<p>
+Professional design with helpful emergency information and pet care resources.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<div class="footer-container">
+
+<div>
+
+<h3>Paw Med Finder</h3>
+
+<p>
+Connecting pet owners with trusted veterinary healthcare services throughout Sri Lanka.
+</p>
+
+</div>
+
+<div>
+
+<h3>Quick Links</h3>
+
+<p><a href="index.html">Home</a></p>
+
+<p><a href="find-vet.html">Find Vet</a></p>
+
+<p><a href="education.html">Learn</a></p>
+
+<p><a href="feedback.html">Feedback</a></p>
+
+<p><a href="about.html">About</a></p>
+
+</div>
+
+<div>
+
+<h3>Contact</h3>
+
+<p>Email: support@pawmedfinder.lk</p>
+
+<p>Phone: +94 11 245 8899</p>
+
+<p>Sri Lanka</p>
+
+</div>
+
+<div>
+
+<h3>Follow Us</h3>
+
+<div class="social">
+
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+<a href="#"><i class="fab fa-linkedin"></i></a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="copyright">
+
+© 2026 Paw Med Finder. All Rights Reserved.
+
+</div>
+
+</footer>
+
+<!-- Firebase SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+<!-- Firebase -->
+
+<script src="js/firebase.js"></script>
+
+<!-- Reviews -->
+
+<script src="js/reviews.js"></script>
+
+</body>
+</html>

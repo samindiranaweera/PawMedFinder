@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Vet | Paw Med Finder</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f9fc;
+color:#333;
+}
+
+/* Header */
+
+header{
+position:sticky;
+top:0;
+z-index:1000;
+background:#ffffff;
+box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.navbar{
+max-width:1300px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 30px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+font-size:24px;
+font-weight:700;
+color:#0b75c9;
+text-decoration:none;
+}
+
+.logo i{
+margin-right:10px;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav ul li a{
+text-decoration:none;
+font-weight:500;
+color:#444;
+transition:.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+color:#0b75c9;
+}
+
+.profile{
+font-size:24px;
+color:#0b75c9;
+text-decoration:none;
+}
+
+/* Hero */
+
+.hero{
+background:linear-gradient(rgba(11,117,201,.85),rgba(11,117,201,.85)),
+url("images/findvet-banner.jpg") center/cover;
+padding:90px 20px;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:42px;
+margin-bottom:15px;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:1.7;
+}
+
+/* Search */
+
+.container{
+max-width:1250px;
+margin:auto;
+padding:50px 20px;
+}
+
+.search-box{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 18px rgba(0,0,0,.08);
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:-50px;
+position:relative;
+z-index:2;
+}
+
+.search-box input{
+flex:1;
+padding:16px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:16px;
+outline:none;
+}
+
+.search-box button{
+padding:16px 35px;
+background:#0b75c9;
+border:none;
+color:white;
+font-size:16px;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+.search-box button:hover{
+background:#095ea1;
+}
+
+/* Recent Searches */
+
+.section-title{
+font-size:28px;
+margin-bottom:25px;
+color:#0b75c9;
+}
+
+.recent{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:50px;
+}
+
+.tag{
+padding:10px 20px;
+background:white;
+border-radius:30px;
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+/* Cards */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 18px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card h3{
+margin-bottom:12px;
+color:#0b75c9;
+}
+
+.card p{
+margin-bottom:10px;
+line-height:1.6;
+font-size:15px;
+}
+
+.info{
+display:flex;
+align-items:center;
+margin-bottom:8px;
+font-size:14px;
+}
+
+.info i{
+color:#0b75c9;
+width:25px;
+}
+
+.rating{
+color:#ffb400;
+margin-top:10px;
+}
+
+/* Map */
+
+.map-section{
+margin-top:70px;
+}
+
+.map-container{
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+iframe{
+width:100%;
+height:500px;
+border:0;
+}
+
+/* Reviews */
+
+.review-grid{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.review{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+
+.review h4{
+margin-bottom:8px;
+color:#0b75c9;
+}
+
+.review p{
+font-size:15px;
+line-height:1.7;
+margin-top:12px;
+}
+
+.review .stars{
+color:#ffb400;
+}
+
+/* Footer */
+
+footer{
+background:#0b75c9;
+color:white;
+margin-top:70px;
+padding:40px 20px;
+}
+
+.footer-container{
+max-width:1250px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.footer-container h3{
+margin-bottom:15px;
+}
+
+.footer-container p,
+.footer-container a{
+color:white;
+text-decoration:none;
+font-size:15px;
+line-height:1.8;
+}
+
+.social a{
+margin-right:15px;
+font-size:20px;
+}
+
+.copyright{
+margin-top:30px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.3);
+padding-top:20px;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.navbar{
+flex-direction:column;
+gap:20px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+.search-box{
+margin-top:20px;
+}
+
+}
+
+@media(max-width:600px){
+
+.hero{
+padding:70px 20px;
+}
+
+.hero h1{
+font-size:28px;
+}
+
+.search-box{
+flex-direction:column;
+}
+
+.search-box button{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Login Protection -->
+<script>
+if(!localStorage.getItem("user")){
+window.location="login.html";
+}
+</script>
+
+<header>
+
+<div class="navbar">
+
+<a href="index.html" class="logo">
+<i class="fa-solid fa-paw"></i>
+Paw Med Finder
+</a>
+
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="find-vet.html" class="active">Find Vet</a></li>
+<li><a href="learn.html">Learn</a></li>
+<li><a href="emergency.html">Emergency</a></li>
+<li><a href="feedback.html">Feedback</a></li>
+<li><a href="about.html">About</a></li>
+</ul>
+</nav>
+
+<a href="profile.html" class="profile">
+<i class="fa-solid fa-circle-user"></i>
+</a>
+
+</div>
+
+</header>
+
+
+<section class="hero">
+
+<h1>Find Trusted Veterinary Clinics Across Sri Lanka</h1>
+
+<p>
+Search nearby veterinary hospitals, pet clinics, and animal care centres.
+Compare reviews, locate clinics on Google Maps, and provide the best healthcare for your beloved pets.
+</p>
+
+</section>
+
+<div class="container">
+
+<!-- Search -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search by city, district or veterinary clinic...">
+
+<button onclick="searchClinic()">
+<i class="fa-solid fa-magnifying-glass"></i>
+Search
+</button>
+
+</div>
+
+<!-- Recent -->
+
+<section style="margin-top:50px;">
+
+<h2 class="section-title">Recent Searches</h2>
+
+<div class="recent">
+
+<div class="tag">Colombo</div>
+
+<div class="tag">Gampaha</div>
+
+<div class="tag">Kandy</div>
+
+<div class="tag">Negombo</div>
+
+<div class="tag">Matara</div>
+
+<div class="tag">Kurunegala</div>
+
+</div>
+
+</section>
+
+<!-- Clinic Cards -->
+
+<section>
+
+<h2 class="section-title">Veterinary Clinics</h2>
+
+<div class="grid" id="clinicGrid">
+
+<div class="card">
+
+<img src="images/vet1.jpg" alt="Pet Vet">
+
+<div class="card-content">
+
+<h3>Best Care Animal Hospital</h3>
+
+<div class="info">
+<i class="fa-solid fa-location-dot"></i>
+Colombo
+</div>
+
+<div class="info">
+<i class="fa-solid fa-phone"></i>
+011 245 8899
+</div>
+
+<div class="info">
+<i class="fa-solid fa-clock"></i>
+Open Daily | 8.00 AM - 8.00 PM
+</div>
+
+<p>
+General consultation, surgery, vaccination, diagnostics,
+pet grooming and emergency services.
+</p>
+
+<div class="rating">
+
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star-half-stroke"></i>
+
+4.8
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/vet2.jpg" alt="Clinic">
+
+<div class="card-content">
+
+<h3>City Pet Care Centre</h3>
+
+<div class="info">
+<i class="fa-solid fa-location-dot"></i>
+Gampaha
+</div>
+
+<div class="info">
+<i class="fa-solid fa-phone"></i>
+033 229 7788
+</div>
+
+<div class="info">
+<i class="fa-solid fa-clock"></i>
+Open Daily | 9.00 AM - 7.00 PM
+</div>
+
+<p>
+Experienced veterinary doctors offering diagnostics,
+consultation, surgery and vaccination.
+</p>
+
+<div class="rating">
+
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-regular fa-star"></i>
+
+4.3
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/vet3.jpg" alt="Clinic">
+
+<div class="card-content">
+
+<h3>Happy Paws Veterinary Hospital</h3>
+
+<div class="info">
+<i class="fa-solid fa-location-dot"></i>
+Kandy
+</div>
+
+<div class="info">
+<i class="fa-solid fa-phone"></i>
+081 447 5588
+</div>
+
+<div class="info">
+<i class="fa-solid fa-clock"></i>
+24 Hour Emergency
+</div>
+
+<p>
+Emergency treatment, surgery,
+X-Ray, dental care and specialist consultation.
+</p>
+
+<div class="rating">
+
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+
+5.0
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Google Map -->
+
+<section class="map-section">
+
+<h2 class="section-title">Google Maps</h2>
+
+<div class="map-container">
+
+<iframe
+src="https://www.google.com/maps?q=veterinary%20clinic%20Sri%20Lanka&output=embed"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+</div>
+
+</section>
+
+<!-- Reviews -->
+
+<section style="margin-top:70px;">
+
+<h2 class="section-title">Clinic Reviews</h2>
+
+<div class="review-grid">
+
+<div class="review">
+
+<h4>Sarah Perera</h4>
+
+<div class="stars">
+
+★★★★★
+
+</div>
+
+<p>
+Excellent veterinary service. The doctors explained every treatment clearly and handled my puppy with great care.
+</p>
+
+</div>
+
+<div class="review">
+
+<h4>Kasun Fernando</h4>
+
+<div class="stars">
+
+★★★★★
+
+</div>
+
+<p>
+Very clean clinic with friendly staff. My cat recovered quickly after surgery. Highly recommended.
+</p>
+
+</div>
+
+<div class="review">
+
+<h4>Nadeesha Silva</h4>
+
+<div class="stars">
+
+★★★★☆
+
+</div>
+
+<p>
+Professional doctors and quick service. Booking appointments through Paw Med Finder made everything easier.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+<div class="footer-container">
+
+<div>
+
+<h3>Paw Med Finder</h3>
+
+<p>
+Helping pet owners discover trusted veterinary care throughout Sri Lanka with reliable information and easy access.
+</p>
+
+</div>
+
+<div>
+
+<h3>Quick Links</h3>
+
+<p><a href="index.html">Home</a></p>
+<p><a href="find-vet.html">Find Vet</a></p>
+<p><a href="learn.html">Learn</a></p>
+<p><a href="emergency.html">Emergency</a></p>
+<p><a href="feedback.html">Feedback</a></p>
+
+</div>
+
+<div>
+
+<h3>Contact</h3>
+
+<p>Email : support@pawmedfinder.lk</p>
+
+<p>Phone : +94 11 245 8899</p>
+
+<p>Sri Lanka</p>
+
+</div>
+
+<div>
+
+<h3>Follow Us</h3>
+
+<div class="social">
+
+<a href="#"><i class="fab fa-facebook"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+<a href="#"><i class="fab fa-linkedin"></i></a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="copyright">
+
+© 2026 Paw Med Finder. All Rights Reserved.
+
+</div>
+
+</footer>
+
+<!-- Search Script -->
+
+<script>
+
+function searchClinic(){
+
+let input=document.getElementById("searchInput").value.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(function(card){
+
+let text=card.innerText.toLowerCase();
+
+if(text.includes(input)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

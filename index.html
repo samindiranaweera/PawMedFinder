@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paw Med Finder | Home</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+<header>
+
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <i class="fa-solid fa-paw"></i>
+
+            <span>Paw Med Finder</span>
+
+        </a>
+
+        <nav>
+
+            <ul>
+
+                <li><a href="index.html" class="active">Home</a></li>
+
+                <li><a href="find-vet.html">Find Vet</a></li>
+
+                <li><a href="education.html">Learn</a></li>
+
+                <li><a href="emergency.html">Emergency</a></li>
+
+                <li><a href="feedback.html">Feedback</a></li>
+
+                <li><a href="about.html">About</a></li>
+
+            </ul>
+
+        </nav>
+
+        <a href="login.html" class="profile" id="profileLink">
+
+            <i class="fa-solid fa-circle-user"></i>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <span class="hero-tag">
+            Veterinary Healthcare Platform
+        </span>
+
+        <h1>
+            Fast Veterinary Care,<br>
+            When Your Pet Needs It Most
+        </h1>
+
+        <p>
+
+            Paw Med Finder helps pet owners across Sri Lanka
+            quickly locate trusted veterinary clinics,
+            access emergency guidance,
+            discover reliable pet healthcare resources,
+            and make informed decisions for their beloved pets.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="find-vet.html" class="btn">
+
+                <i class="fa-solid fa-hospital"></i>
+
+                Find a Vet
+
+            </a>
+
+            <a href="emergency.html" class="btn btn-outline">
+
+                <i class="fa-solid fa-truck-medical"></i>
+
+                Emergency Help
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==== FEATURES ======= -->
+
+<section class="container">
+
+    <div class="section-header">
+
+        <h2>Our Services</h2>
+
+        <p>
+            Everything you need to care for your pet in one place.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <!-- Card -->
+
+        <a href="find-vet.html" class="feature-card">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-hospital"></i>
+
+            </div>
+
+            <h3>Find Vet</h3>
+
+            <p>
+
+                Search trusted veterinary clinics,
+                hospitals and animal healthcare centres
+                throughout Sri Lanka.
+
+            </p>
+
+        </a>
+
+        <!-- Card -->
+
+        <a href="education.html" class="feature-card">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-book-medical"></i>
+
+            </div>
+
+            <h3>Pet Care Guide</h3>
+
+            <p>
+
+                Learn about nutrition,
+                vaccinations,
+                first aid,
+                preventive care,
+                and responsible pet ownership.
+
+            </p>
+
+        </a>
+
+        <!-- Card -->
+
+        <a href="emergency.html" class="feature-card">
+
+            <div class="feature-icon emergency">
+
+                <i class="fa-solid fa-kit-medical"></i>
+
+            </div>
+
+            <h3>Emergency Help</h3>
+
+            <p>
+
+                Access emergency first aid,
+                important veterinary contacts,
+                and quick action guides during emergencies.
+
+            </p>
+
+        </a>
+
+        <!-- Card -->
+
+        <a href="feedback.html" class="feature-card">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-star"></i>
+
+            </div>
+
+            <h3>Share Experience</h3>
+
+            <p>
+
+                Leave reviews,
+                rate veterinary clinics,
+                and help other pet owners
+                make better decisions.
+
+            </p>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ========= INFORMATION ========== -->
+
+<section class="container">
+
+    <div class="information-grid">
+
+        <!-- About Card -->
+
+        <a href="about.html" class="info-card">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+            <h2>
+
+                Why Paw Med Finder?
+
+            </h2>
+
+            <p>
+
+                Paw Med Finder was created to improve access
+                to veterinary healthcare services in Sri Lanka.
+
+                Our platform connects pet owners with trusted
+                veterinary clinics while providing reliable
+                educational resources and emergency information.
+
+            </p>
+
+            <span class="read-more">
+
+                Learn More
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+        </a>
+
+        <!-- Daily Tips Card -->
+
+        <a href="tips.html" class="info-card">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+            </div>
+
+            <h2>
+
+                Daily Pet Care Tips
+
+            </h2>
+
+            <div id="todayTips">
+
+                <!-- Filled by js/tips-home.js -->
+
+            </div>
+
+            <span class="read-more">
+
+                Click here to view all tips
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-content">
+
+            <h3>Paw Med Finder</h3>
+
+            <p>
+                Helping pet owners across Sri Lanka find trusted veterinary
+                healthcare services, emergency assistance and reliable pet
+                education through one modern platform.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="find-vet.html">Find Vet</a>
+                </li>
+
+                <li>
+                    <a href="education.html">Learn</a>
+                </li>
+
+                <li>
+                    <a href="emergency.html">Emergency</a>
+                </li>
+
+                <li>
+                    <a href="feedback.html">Feedback</a>
+                </li>
+
+                <li>
+                    <a href="about.html">About</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h3>Quick Access</h3>
+
+            <div class="footer-item">
+
+                <i class="fa-solid fa-hospital"></i>
+
+                <span>Locate trusted veterinary clinics</span>
+
+            </div>
+
+            <div class="footer-item">
+
+                <i class="fa-solid fa-book-medical"></i>
+
+                <span>Learn responsible pet care</span>
+
+            </div>
+
+            <div class="footer-item">
+
+                <i class="fa-solid fa-kit-medical"></i>
+
+                <span>Emergency first aid guidance</span>
+
+            </div>
+
+            <div class="footer-item">
+
+                <i class="fa-solid fa-star"></i>
+
+                <span>Read and share community reviews</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        <p>
+            © 2026 Paw Med Finder. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- Firebase SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<!-- Project Scripts -->
+
+<script src="js/firebase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/user.js"></script>
+<script src="js/tips-home.js"></script>
+
+</body>
+</html>

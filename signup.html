@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Paw Med Finder</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body{
+            margin:0;
+            font-family:'Poppins',sans-serif;
+            background:linear-gradient(rgba(11,117,201,.88),rgba(11,117,201,.88)),
+            url("images/signup-bg.jpg") center/cover no-repeat;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .signup-card{
+            width:100%;
+            max-width:470px;
+            background:#ffffff;
+            border-radius:18px;
+            padding:40px;
+            box-shadow:0 15px 40px rgba(0,0,0,.15);
+        }
+
+        .logo{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin-bottom:25px;
+        }
+
+        .logo i{
+            color:#0B75C9;
+            font-size:32px;
+        }
+
+        .logo span{
+            margin-left:10px;
+            color:#0B75C9;
+            font-size:28px;
+            font-weight:700;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:8px;
+            color:#222;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#666;
+            margin-bottom:30px;
+            font-size:14px;
+        }
+
+        .input-group{
+            position:relative;
+            margin-bottom:20px;
+        }
+
+        .input-group i{
+            position:absolute;
+            left:15px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#0B75C9;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:14px 14px 14px 45px;
+            border:1px solid #d9d9d9;
+            border-radius:10px;
+            outline:none;
+            font-size:15px;
+        }
+
+        .input-group input:focus{
+            border-color:#0B75C9;
+        }
+
+        .signup-btn{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:10px;
+            background:#0B75C9;
+            color:#fff;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .signup-btn:hover{
+            background:#095EA1;
+        }
+
+        .login-link{
+            text-align:center;
+            margin-top:25px;
+            color:#666;
+        }
+
+        .login-link a{
+            color:#0B75C9;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .login-link a:hover{
+            text-decoration:underline;
+        }
+
+        .error-message{
+            color:#d62828;
+            font-size:13px;
+            margin-top:-10px;
+            margin-bottom:15px;
+            display:none;
+        }
+
+        @media(max-width:500px){
+
+            .signup-card{
+                padding:30px 22px;
+            }
+
+            .logo span{
+                font-size:22px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Signup Card -->
+
+    <div class="signup-card">
+
+        <!-- Logo -->
+
+        <div class="logo">
+            <i class="fa-solid fa-paw"></i>
+            <span>Paw Med Finder</span>
+        </div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Join Paw Med Finder and connect with trusted veterinary services.
+        </p>
+
+        <!-- Signup Form -->
+
+        <form id="signupForm">
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Full Name"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Email Address"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Password"
+                    minlength="6"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm Password"
+                    minlength="6"
+                    required>
+            </div>
+
+            <div class="error-message" id="passwordError">
+                Passwords do not match.
+            </div>
+
+            <button type="submit" class="signup-btn">
+                <i class="fa-solid fa-user-plus"></i>
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDK -->
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- Firebase -->
+
+    <script src="js/firebase.js"></script>
+
+    <!-- Authentication -->
+
+    <script src="js/auth.js"></script>
+
+    <!-- Password Validation -->
+
+    <script>
+        const signupForm = document.getElementById("signupForm");
+
+        signupForm.addEventListener("submit", function(event){
+
+            const password = document.getElementById("signupPassword").value;
+            const confirm = document.getElementById("confirmPassword").value;
+            const error = document.getElementById("passwordError");
+
+            if(password !== confirm){
+
+                event.preventDefault();
+
+                error.style.display = "block";
+
+                return;
+
+            }
+
+            error.style.display = "none";
+
+        });
+    </script>
+
+</body>
+</html>

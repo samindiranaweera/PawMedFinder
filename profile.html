@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Paw Med Finder</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+
+</head>
+
+<body>
+
+
+<header>
+
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-paw"></i>
+            Paw Med Finder
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="find-vet.html">Find Vet</a></li>
+                <li><a href="learn.html">Learn</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+            </ul>
+        </nav>
+
+    </div>
+
+</header>
+
+<!-- Profile Dashboard -->
+
+<div class="profile-page">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <img src="images/profile.png" alt="Profile Image" class="profile-image">
+
+        <h2 id="displayName">User Name</h2>
+
+        <p id="displayEmail">user@example.com</p>
+
+        <div class="menu">
+
+            <a href="profile.html" class="active">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
+            <a href="find-vet.html">
+                <i class="fa-solid fa-hospital"></i>
+                Find Vet
+            </a>
+
+            <a href="feedback.html">
+                <i class="fa-solid fa-star"></i>
+                My Reviews
+            </a>
+
+            <a href="about.html">
+                <i class="fa-solid fa-circle-info"></i>
+                About
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <section class="content">
+
+        <h1>Profile Dashboard</h1>
+
+        <div class="profile-grid">
+
+            <div class="card">
+                <h3>Full Name</h3>
+                <p id="profileName">User Name</p>
+            </div>
+
+            <div class="card">
+                <h3>Email Address</h3>
+                <p id="profileEmail">user@example.com</p>
+            </div>
+
+            <div class="card">
+                <h3>Account Status</h3>
+                <p>Active</p>
+            </div>
+
+            <div class="card">
+                <h3>Member Since</h3>
+                <p id="memberSince">Registered User</p>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button class="btn primary" id="editProfileBtn">
+                <i class="fa-solid fa-pen"></i>
+                Edit Profile
+            </button>
+
+            <button class="btn danger" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- Firebase SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<!-- Firebase -->
+
+<script src="js/firebase.js"></script>
+
+<!-- Authentication -->
+
+<script src="js/auth.js"></script>
+
+<!-- Profile -->
+
+<script>
+auth.onAuthStateChanged(function(user){
+
+    if(!user){
+        window.location.href="login.html";
+        return;
+    }
+
+    const name=user.displayName || "Paw Med Finder User";
+    const email=user.email || "";
+
+    document.getElementById("displayName").textContent=name;
+    document.getElementById("profileName").textContent=name;
+
+    document.getElementById("displayEmail").textContent=email;
+    document.getElementById("profileEmail").textContent=email;
+
+});
+
+document.getElementById("editProfileBtn").addEventListener("click",function(){
+
+    const currentName=document.getElementById("profileName").textContent;
+
+    const newName=prompt("Enter your new name:",currentName);
+
+    if(newName && auth.currentUser){
+
+        auth.currentUser.updateProfile({
+            displayName:newName
+        }).then(function(){
+
+            document.getElementById("displayName").textContent=newName;
+            document.getElementById("profileName").textContent=newName;
+
+            alert("Profile updated successfully.");
+
+        }).catch(function(error){
+
+            alert(error.message);
+
+        });
+
+    }
+
+});
+</script>
+
+</body>
+</html>
